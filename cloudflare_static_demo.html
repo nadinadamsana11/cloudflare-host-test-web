@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LankaTech - Edge Static Hosting Demo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cfOrange: '#F38020',
+                        cfDark: '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 font-bold text-xl tracking-tight">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
+                        <i data-lucide="cloud-lightning" class="w-5 h-5"></i>
+                    </span>
+                    <span>Edge<span class="text-cfOrange">Demo</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#features" class="hover:text-cfOrange transition-colors">Features</a>
+                    <a href="#showcase" class="hover:text-cfOrange transition-colors">Showcase</a>
+                    <a href="#contact" class="hover:text-cfOrange transition-colors">Test Form</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+            <a href="#features" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Features</a>
+            <a href="#showcase" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Showcase</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Test Form</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 text-xs sm:text-sm font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-cfOrange animate-pulse"></span>
+                Ready for Cloudflare Pages & GitHub
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
+                Fast, Global & Responsive <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">Static Hosting</span> Test
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10">
+                A clean, zero-build-step sample website built with HTML, Tailwind CSS, JavaScript, and Lucide Icons. Push this single file to GitHub and deploy globally in seconds.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-cfOrange hover:bg-orange-600 text-white font-semibold shadow-lg shadow-orange-500/25 transition-all">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                    Explore Features
+                </a>
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cfOrange font-semibold transition-all">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    Test Interaction
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid (Responsive Test) -->
+    <section id="features" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-3">Built for Speed & Responsiveness</h2>
+                <p class="text-slate-600 dark:text-slate-400">Resize your browser window or open on mobile to test the fluid grid layout.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-500/10 text-cfOrange flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Global Edge Network</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Optimized static HTML loads instantly from the nearest Cloudflare data center worldwide.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Fully Responsive</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Adapts seamlessly across mobile phones, tablets, laptops, and large desktop screens.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                        <i data-lucide="git-branch" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">GitHub Ready</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Zero build command required. Just upload <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">index.html</code> to your repo and connect.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Viewport Info & Counter Showcase -->
+    <section id="showcase" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-orange-400">Live JS Diagnostics</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">Interactive Edge Counter</h3>
+                    <p class="text-slate-300 text-sm">Current Viewport: <span id="viewportSize" class="font-mono font-bold text-white">-- x --</span></p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="decrementBtn" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xl font-bold transition-colors">-</button>
+                    <span id="counterVal" class="text-4xl font-extrabold font-mono min-w-[3rem] text-center">0</span>
+                    <button id="incrementBtn" class="w-12 h-12 rounded-xl bg-cfOrange hover:bg-orange-600 flex items-center justify-center text-xl font-bold transition-colors">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Form Section -->
+    <section id="contact" class="py-16 bg-white dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Test Contact Form</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Verify JavaScript form handling without any alert popups.</p>
+            </div>
+
+            <form id="demoForm" class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">Your Name</label>
+                    <input type="text" required placeholder="Kasun Perera" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cfOrange">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">Message</label>
+                    <textarea rows="3" required placeholder="Testing Cloudflare static hosting!" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cfOrange"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-cfOrange hover:bg-orange-600 text-white font-semibold transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    Submit Test Message
+                </button>
+                <!-- Custom Message Box (No alert()) -->
+                <div id="formMessage" class="hidden p-4 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-sm font-medium text-center">
+                    Success! Your static site JavaScript is working perfectly.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p>© 2026 EdgeDemo. Deployed as a static site for testing purposes.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Live Viewport Size Display
+        const viewportSize = document.getElementById('viewportSize');
+        function updateViewport() {
+            viewportSize.textContent = `${window.innerWidth}px × ${window.innerHeight}px`;
+        }
+        window.addEventListener('resize', updateViewport);
+        updateViewport();
+
+        // Interactive Counter
+        let count = 0;
+        const counterVal = document.getElementById('counterVal');
+        document.getElementById('incrementBtn').addEventListener('click', () => {
+            count++;
+            counterVal.textContent = count;
+        });
+        document.getElementById('decrementBtn').addEventListener('click', () => {
+            count--;
+            counterVal.textContent = count;
+        });
+
+        // Form Submission Handler (No alert())
+        const demoForm = document.getElementById('demoForm');
+        const formMessage = document.getElementById('formMessage');
+        demoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formMessage.classList.remove('hidden');
+            demoForm.reset();
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
